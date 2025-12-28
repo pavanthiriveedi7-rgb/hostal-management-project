@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Hostel Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+    <section id="loginPage" class="view active">
+        <h1 class="glow-text">Hostel Portal</h1>
+        <div class="form-card glass">
+            <select id="loginRole">
+                <option value="student">Student Portal</option>
+                <option value="warden">Warden Portal</option>
+            </select>
+            <input type="text" id="username" placeholder="Username / Roll No">
+            <input type="password" id="password" placeholder="Password">
+            <button onclick="handleLogin()" class="btn-main">Login</button>
+            <p id="loginError" class="error-msg"></p>
+            <hr>
+            <p>New Student? <span class="link-text" onclick="showView('signupPage')">Sign Up Here</span></p>
+        </div>
+    </section>
+
+    <section id="signupPage" class="view">
+        <h2>Register Account</h2>
+        <div class="form-card glass">
+            <select id="signupRole" onchange="toggleWardenSelect()">
+                <option value="student">Register as Student</option>
+                <option value="warden">Register as Warden</option>
+            </select>
+            <input type="text" id="regRollNo" placeholder="Roll Number (e.g., 101)">
+            <input type="text" id="regName" placeholder="Full Name">
+            <input type="text" id="regUser" placeholder="Create Username">
+            <input type="password" id="regPass" placeholder="Create Password">
+            <div id="wardenSelectContainer">
+                <label>Assigned Warden:</label>
+                <select id="assignWardenId"></select>
+            </div>
+            <button onclick="handleSignup()" class="btn-main">Create Account</button>
+            <button onclick="showView('loginPage')" class="btn-outline">Back to Login</button>
+        </div>
+    </section>
+
+    <section id="studentApp" class="view">
+        <div class="header-flex">
+            <h2>Hi, <span id="studentNameDisplay"></span></h2>
+            <button onclick="logout()" class="btn-outline">Logout</button>
+        </div>
+        <div class="card glass">
+            <h3>📅 Daily Status</h3>
+            <select id="attendanceStatus" onchange="toggleMealOptions()">
+                <option value="clg">College (Full Day: Tiffin, Box, Dinner)</option>
+                <option value="half">Half Day (Afternoon: Tiffin, Lunch, Evening Meal)</option>
+                <option value="absent">Absent (Needs Letter & Proof)</option>
+            </select>
+            <div id="mealSelectionSection" class="info-box">
+                <p id="mealDisplayNote">🍱 Full Day meals assigned.</p>
+            </div>
+            <div id="leaveProofSection" style="display:none;" class="info-box">
+                <textarea id="leaveLetter" placeholder="Reason for absence..."></textarea>
+                <input type="file" id="absentProof" accept="video/*,image/*">
+            </div>
+            <button id="submitBtn" onclick="submitDailyStatus()" class="btn-success">Submit Today's Status</button>
+        </div>
+    </section>
+
+    <section id="wardenApp" class="view">
+        <div class="header-flex">
+            <h2>Warden Dashboard</h2>
+            <div>
+                <button onclick="generateQR()" class="btn-outline">📱 Reg QR</button>
+                <button onclick="logout()" class="btn-outline">Logout</button>
+            </div>
+        </div>
+        <div class="stats-grid">
+            <div class="stat-card blue">Full Day <h2 id="statClg">0</h2></div>
+            <div class="stat-card orange">Half Day <h2 id="statHalf">0</h2></div>
+            <div class="stat-card green">Absent <h2 id="statAbsent">0</h2></div>
+        </div>
+        <div class="table-container glass">
+            <h3>Log: <span id="todayDisplay"></span></h3>
+            <input type="text" id="searchBar" placeholder="Search Roll No..." onkeyup=onkeyup="filterTable()">
+            <table>
+                <thead><tr><th>Roll No</th><th>Name</th><th>Status</th><th>Evidence</th></tr></thead>
+                <tbody id="wardenData"></tbody>
+            </table>
+        </div>
+    </section>
+</div>
+
+<div id="mainModal" class="modal">
+    <div class="modal-content glass">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <h3 id="modalTitle"></h3>
+        <p id="modalText"></p>
+        <div id="modalMedia"></div>
+    </div>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
